@@ -17,6 +17,7 @@ const Chat = require("./models/Chat");
 const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
+app.set("trust proxy", 1);
 const server = http.createServer(app);
 
 // Allowed Frontend Origins
