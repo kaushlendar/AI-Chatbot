@@ -1,10 +1,8 @@
-
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const http = require("http");
 const { Server } = require("socket.io");
-
 
 dotenv.config();
 
@@ -19,17 +17,22 @@ const Chat = require("./models/Chat");
 const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
-
-// Create HTTP Server
 const server = http.createServer(app);
+
+// Allowed Frontend Origins
+const allowedOrigins = [
+  "http://localhost:3000",
+  process.env.FRONTEND_URL
+].filter(Boolean);
 
 // Socket.io Setup
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: allowedOrigins,
     methods: ["GET", "POST"]
   }
 });
+
 app.set("io", io);
 
 // Security
@@ -38,7 +41,9 @@ app.use(helmet());
 // CORS
 app.use(
   cors({
-    origin: "http://localhost:3000"
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
   })
 );
 

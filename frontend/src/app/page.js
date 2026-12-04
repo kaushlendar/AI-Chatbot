@@ -4,8 +4,8 @@
 import { useState, useEffect, useRef } from "react";
 import { io } from "socket.io-client";
 
-const API_URL = "http://localhost:5000/api";
-const SOCKET_URL = "http://localhost:5000";
+const API_URL = "https://ai-chatbot-backend-9lgx.onrender.com/api";
+const SOCKET_URL = "https://ai-chatbot-backend-9lgx.onrender.com";
 
 export default function Home() {
   const socketRef = useRef(null);

@@ -23,14 +23,14 @@ export default function AdminDashboard() {
           return;
         }
 
-        const response = await fetch(
-          "http://localhost:5000/api/admin/stats",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+const response = await fetch(
+  "https://ai-chatbot-backend-9lgx.onrender.com/api/admin/stats",
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
         const data = await response.json();
 
